@@ -7,14 +7,13 @@ WORKDIR /app/frontend
 
 COPY frontend/package.json ./
 COPY frontend/package-lock.json ./
-RUN npm install
+RUN npm install --include=dev
 
 COPY frontend/ ./
 RUN npm run build
 
 # Stage 2: Python application
 FROM python:3.12-slim
-
 WORKDIR /app
 
 COPY backend/ ./backend/
